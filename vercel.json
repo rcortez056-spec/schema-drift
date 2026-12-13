@@ -1,0 +1,4 @@
+{
+  "outputDirectory": "examples",
+  "rewrites": [{ "source": "/", "destination": "/report.html" }]
+}
