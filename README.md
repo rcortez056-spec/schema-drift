@@ -40,7 +40,9 @@ ok        $.total             integer -> number
 added 3 | removed 2 | type changed 2 | widened 2 | became optional 0 | became required 0
 ```
 
-`examples/report.html` is the interactive report for the same pair. Open it in a browser: a strip along the top shows every field in order (colored when changed, tall when breaking), the tree below collapses and filters, and clicking a field shows what changed about it. It is one self-contained file with no network calls.
+**Live demo:** https://schema-drift-examples.vercel.app
+
+`examples/report.html` is the interactive report for the same pair, and the live demo above is that file. Open it in a browser: a strip along the top shows every field in order (colored when changed, tall when breaking), the tree below collapses and filters, and clicking a field shows what changed about it. It is one self-contained file with no network calls.
 
 ## What counts as breaking
 
