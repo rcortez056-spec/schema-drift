@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests
+        run: python -m unittest discover -s tests -t .
+      - name: Run the tool on the bundled example
+        run: python -m schemadrift examples/orders_v1.json examples/orders_v2.json --html /tmp/report.html
+      - name: Check that --fail-on-breaking exits 1 on the example
+        run: |
+          set +e
+          python -m schemadrift examples/orders_v1.json examples/orders_v2.json --fail-on-breaking > /dev/null
+          code=$?
+          echo "exit code: $code"
+          test "$code" -eq 1
